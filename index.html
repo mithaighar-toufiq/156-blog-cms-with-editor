@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#156 Blog CMS with Editor — Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="4" width="36" height="40" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><line x1="14" y1="15" x2="34" y2="15" stroke="currentColor" stroke-width="3"/><line x1="14" y1="23" x2="34" y2="23" stroke="currentColor" stroke-width="2"/><line x1="14" y1="30" x2="26" y2="30" stroke="currentColor" stroke-width="2"/><path d="M30 36 l6-6 3 3-6 6-4 1z" fill="currentColor"/></svg>
+    <div>
+      <p class="kicker">Project #156 &middot; Advanced</p>
+      <h1>Blog CMS with Editor</h1>
+      <p class="sub">Write, publish and moderate — all stored locally in your browser. Seed posts are demo content.</p>
+    </div>
+  </div>
+  <button id="newPostBtn" class="btn primary" type="button">+ New Post</button>
+</header>
+
+<main class="layout">
+  <section class="panel stats" aria-label="Statistics">
+    <div class="stat"><span id="statTotal">0</span><label>Total posts</label></div>
+    <div class="stat"><span id="statPublished">0</span><label>Published</label></div>
+    <div class="stat"><span id="statDrafts">0</span><label>Drafts</label></div>
+    <div class="stat"><span id="statPending">0</span><label>Comments pending</label></div>
+    <div class="stat"><span id="statViews">0</span><label>Total reads</label></div>
+    <div class="stat"><span id="statWords">0</span><label>Words written</label></div>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="Search title, body, tag..." aria-label="Search posts">
+      <select id="filterStatus" aria-label="Filter by status">
+        <option value="all">All statuses</option><option value="published">Published</option><option value="draft">Drafts</option>
+      </select>
+      <select id="filterCategory" aria-label="Filter by category"><option value="all">All categories</option></select>
+      <select id="sortSelect" aria-label="Sort posts">
+        <option value="newest">Newest first</option><option value="oldest">Oldest first</option>
+        <option value="title">Title A–Z</option><option value="reading">Longest read</option><option value="views">Most read</option>
+      </select>
+    </div>
+    <p id="listMeta" class="meta"></p>
+    <div id="postList" class="post-list"></div>
+    <p id="emptyList" class="empty" hidden>No posts match. Write a new one or clear the filters.</p>
+  </section>
+
+  <section class="panel" id="editorPanel">
+    <h2 id="editorHeading">New post</h2>
+    <p id="formError" class="error" role="alert" hidden></p>
+    <label>Title <input id="fTitle" type="text" maxlength="140" placeholder="A clear, honest headline"></label>
+    <div class="grid2">
+      <label>Category
+        <select id="fCategory">
+          <option>Technology</option><option>Business</option><option>Life</option>
+          <option>Tutorials</option><option>Opinion</option><option>News</option>
+        </select>
+      </label>
+      <label>Tags (comma separated) <input id="fTags" type="text" placeholder="javascript, career, india"></label>
+    </div>
+    <label>Author <input id="fAuthor" type="text" maxlength="60" value="Mithaighar Toufiq"></label>
+    <div class="richbar" role="toolbar" aria-label="Formatting">
+      <button type="button" data-cmd="bold"><strong>B</strong></button>
+      <button type="button" data-cmd="italic"><em>I</em></button>
+      <button type="button" data-cmd="underline"><u>U</u></button>
+      <button type="button" data-block="h2">H2</button>
+      <button type="button" data-block="h3">H3</button>
+      <button type="button" data-block="blockquote">Quote</button>
+      <button type="button" data-cmd="insertUnorderedList">Bullets</button>
+      <button type="button" data-cmd="insertOrderedList">Numbered</button>
+      <button type="button" id="linkBtn">Link</button>
+      <button type="button" data-cmd="removeFormat">Clear format</button>
+    </div>
+    <div id="fBody" class="rich" contenteditable="true" aria-label="Post body editor" data-placeholder="Write your post here..."></div>
+    <p class="meta"><span id="wordCount">0 words</span> &middot; <span id="readTime">0 min read</span> &middot; Autosaves are manual — use Save Draft.</p>
+    <div class="actions">
+      <button id="saveDraftBtn" class="btn" type="button">Save Draft</button>
+      <button id="publishBtn" class="btn primary" type="button">Publish</button>
+      <button id="cancelEditBtn" class="btn ghost" type="button">Cancel</button>
+    </div>
+  </section>
+
+  <section class="panel" id="readerPanel" hidden>
+    <button id="closeReaderBtn" class="btn ghost" type="button">&larr; Back to list</button>
+    <article id="readerArticle"></article>
+    <h3>Comments</h3>
+    <div id="commentList"></div>
+    <form id="commentForm">
+      <p id="commentError" class="error" role="alert" hidden></p>
+      <div class="grid2">
+        <label>Your name <input id="cName" type="text" maxlength="60" required></label>
+        <label>Comment <input id="cText" type="text" maxlength="500" required placeholder="Add to the discussion"></label>
+      </div>
+      <button class="btn primary" type="submit">Submit for moderation</button>
+      <p class="meta">New comments appear publicly only after approval below.</p>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Comment moderation</h2>
+    <p class="meta">Approve, reject or delete reader comments across all posts.</p>
+    <div id="moderationList"></div>
+    <p id="emptyModeration" class="empty" hidden>No comments yet.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>Built by MITHAIGHAR TOUFIQ</span>
+  <span>Project #156 &middot; Advanced &middot; Offline, localStorage only &middot; Demo seed content</span>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
